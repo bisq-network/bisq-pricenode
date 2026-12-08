@@ -23,7 +23,6 @@ jobs:
           - { name: kucoin,         url: 'https://api.kucoin.com/api/v1/market/allTickers' }
           - { name: bitfinex,       url: 'https://api-pub.bitfinex.com/v2/tickers?symbols=ALL' }
           - { name: bitstamp,       url: 'https://www.bitstamp.net/api/v2/ticker/' }
-          - { name: coinbasepro,    url: 'https://api.exchange.coinbase.com/products' }
           - { name: bitflyer,       url: 'https://api.bitflyer.com/v1/ticker' }
           - { name: btcmarkets,     url: 'https://api.btcmarkets.net/v3/markets/tickers?marketId=BTC-AUD' }
           - { name: coinone,        url: 'https://api.coinone.co.kr/ticker?currency=all' }
