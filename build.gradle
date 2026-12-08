@@ -53,6 +53,15 @@ dependencies {
     testImplementation libs.spring.boot.starter.test
 }
 
+// The generated start script build/bootScripts/bisq-pricenode sets APP_HOME to build/
+// and runs build/lib/<boot jar>, but bootJar writes to build/libs/ (used by docker/loop.sh).
+// Copy the boot jar to build/lib/ too, so the script works after `./gradlew build`.
+tasks.register('bootJarToLib', Sync) {
+    from bootJar
+    into layout.buildDirectory.dir('lib')
+}
+assemble.dependsOn bootJarToLib
+
 clean.doFirst {
     // Remove the project root level 'bisq-*' scripts and 'lib' dir generated at the end of the assemble task.
     delete fileTree(dir: projectDir, include: ['bisq-pricenode', 'bisq-pricenode.bat']), 'lib'
